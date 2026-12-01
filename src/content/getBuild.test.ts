@@ -41,7 +41,7 @@ describe('getAllBuildSlugs', () => {
     expect(slugs).toContain('esg-portal');
     expect(slugs).toContain('group-collab');
     expect(slugs).toContain('brity-plus');
-    expect(slugs).toHaveLength(17);
+    expect(slugs).toHaveLength(18);
   });
 });
 
