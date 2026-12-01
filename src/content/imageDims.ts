@@ -125,8 +125,6 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/expense-management/182.png': { w: 2880, h: 1620 },
   '/projects/expense-management/183.png': { w: 2880, h: 1620 },
   '/projects/expense-management/190.png': { w: 2400, h: 302 },
-  '/projects/fab-tour/213.png': { w: 2880, h: 1620 },
-  '/projects/fab-tour/214.png': { w: 2880, h: 1620 },
   '/projects/group-collab/264.png': { w: 3840, h: 2400 },
   '/projects/group-collab/265.png': { w: 3840, h: 2400 },
   '/projects/group-collab/266.png': { w: 3840, h: 2400 },
