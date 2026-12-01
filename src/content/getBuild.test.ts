@@ -38,11 +38,10 @@ describe('getAllBuildSlugs', () => {
     expect(slugs).toContain('attendance');
     expect(slugs).toContain('payroll');
     expect(slugs).toContain('shared-editor-viewer');
-    expect(slugs).toContain('fab-tour');
     expect(slugs).toContain('esg-portal');
     expect(slugs).toContain('group-collab');
     expect(slugs).toContain('brity-plus');
-    expect(slugs).toHaveLength(18);
+    expect(slugs).toHaveLength(17);
   });
 });
 
@@ -134,7 +133,7 @@ describe('getOtherBuilds', () => {
   it('moves side work out of the project list', () => {
     const projects = getProjectBuilds().map((b) => b.slug);
     const other = getOtherBuilds().map((b) => b.slug);
-    expect(other).toEqual(expect.arrayContaining(['brity-plus', 'shared-editor-viewer', 'fab-tour']));
+    expect(other).toEqual(expect.arrayContaining(['brity-plus', 'shared-editor-viewer']));
     expect(projects).not.toContain('brity-plus');
     expect(projects.length + other.length).toBe(getAllBuildSlugs().length);
   });
