@@ -242,5 +242,5 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/work-app-platform/98.png': { w: 1645, h: 917 },
   '/projects/work-app-platform/99.png': { w: 899, h: 966 },
   '/projects/zeus-cad/321.png': { w: 3840, h: 2160 },
-  '/projects/zeus-cad/322.gif': { w: 1600, h: 900 },
+  '/projects/zeus-cad/322.gif': { w: 1920, h: 1080 },
 };
