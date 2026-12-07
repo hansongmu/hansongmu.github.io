@@ -113,7 +113,7 @@ export function BuildDetail({ build }: { build: Build }) {
               const { block, key } = seg.items[0];
               return (
                 <div key={key} className={block.narrow ? 'mx-auto max-w-[560px]' : breakout}>
-                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} />
+                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
                 </div>
               );
             }
@@ -122,7 +122,7 @@ export function BuildDetail({ build }: { build: Build }) {
             return (
               <div key={seg.items[0].key} className={`grid gap-3 ${cols} ${breakout}`}>
                 {seg.items.map(({ block, key }) => (
-                  <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} />
+                  <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
                 ))}
               </div>
             );

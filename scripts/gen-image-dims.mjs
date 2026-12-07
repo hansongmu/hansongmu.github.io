@@ -26,15 +26,6 @@ export function parsePngDimensions(buffer) {
   return { w: view.getUint32(16, false), h: view.getUint32(20, false) };
 }
 
-/* GIF 논리 화면 크기: 6바이트 시그니처(GIF87a/GIF89a) 뒤 width@6, height@8 (little-endian uint16). */
-export function parseGifDimensions(buffer) {
-  if (buffer.length < 10 || String.fromCharCode(...buffer.subarray(0, 3)) !== 'GIF') {
-    throw new Error('GIF 시그니처가 아닙니다.');
-  }
-  const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
-  return { w: view.getUint16(6, true), h: view.getUint16(8, true) };
-}
-
 /* 디렉터리를 재귀 순회하며 파일 절대경로를 모은다. */
 function walk(dir) {
   const out = [];
@@ -55,16 +46,14 @@ function main() {
   const dims = {};
   let skipped = 0;
   for (const file of walk(projectsDir).sort()) {
-    const lower = file.toLowerCase();
-    if (!lower.endsWith('.png') && !lower.endsWith('.gif')) {
-      console.warn(`건너뜀(PNG·GIF 아님): ${relative(publicDir, file)}`);
+    if (!file.toLowerCase().endsWith('.png')) {
+      console.warn(`건너뜀(비-PNG): ${relative(publicDir, file)}`);
       skipped++;
       continue;
     }
     // 이미지 블록 src 와 동일한 키: /projects/... (public 기준 절대경로, POSIX 구분자)
     const key = '/' + relative(publicDir, file).split(sep).join('/');
-    const buf = readFileSync(file);
-    dims[key] = lower.endsWith('.gif') ? parseGifDimensions(buf) : parsePngDimensions(buf);
+    dims[key] = parsePngDimensions(readFileSync(file));
   }
 
   const keys = Object.keys(dims).sort();

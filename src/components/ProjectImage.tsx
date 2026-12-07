@@ -7,10 +7,11 @@ interface ProjectImageProps {
   src: string;
   alt: string;
   caption?: string;
+  video?: string;
 }
 
 /* ai-app ImageZoom과 동일한 라이트박스 — radix 없이 같은 룩앤필/동작을 재현 */
-export function ProjectImage({ src, alt, caption }: ProjectImageProps) {
+export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -52,23 +53,39 @@ export function ProjectImage({ src, alt, caption }: ProjectImageProps) {
             }}
           />
         )}
-        {/* 정적 export: next/image 대신 일반 img 사용 */}
-        <img
-          ref={imgRef}
-          src={src}
-          alt={alt}
-          // 상세 페이지 한 장에 이미지가 최대 36장(ai-platform)이고 스크린샷 한 장이
-          // 500~700KB 다. lazy 가 없으면 진입 즉시 전부 내려받아 초기 로딩이 길어진다.
-          // aspectRatio 를 미리 잡아 두므로(imageDims) lazy 를 켜도 CLS 는 0 이다.
-          loading="lazy"
-          decoding="async"
-          className={`w-full cursor-zoom-in transition-opacity duration-500 ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
-          onClick={() => setOpen(true)}
-        />
+        {video ? (
+          <video
+            src={video}
+            poster={src}
+            aria-label={alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="block w-full cursor-zoom-in"
+            onLoadedData={() => setLoaded(true)}
+            onClick={() => setOpen(true)}
+          />
+        ) : (
+          // 정적 export: next/image 대신 일반 img 사용
+          <img
+            ref={imgRef}
+            src={src}
+            alt={alt}
+            // 상세 페이지 한 장에 이미지가 최대 36장(ai-platform)이고 스크린샷 한 장이
+            // 500~700KB 다. lazy 가 없으면 진입 즉시 전부 내려받아 초기 로딩이 길어진다.
+            // aspectRatio 를 미리 잡아 두므로(imageDims) lazy 를 켜도 CLS 는 0 이다.
+            loading="lazy"
+            decoding="async"
+            className={`w-full cursor-zoom-in transition-opacity duration-500 ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
+            onClick={() => setOpen(true)}
+          />
+        )}
       </div>
       {caption && (
         <figcaption className="mt-2 text-center text-xs text-neutral-400">
@@ -109,13 +126,26 @@ export function ProjectImage({ src, alt, caption }: ProjectImageProps) {
             className="fixed inset-0 z-[9999] flex items-center justify-center px-[5vw] py-[5vh] outline-none"
             onClick={() => setOpen(false)}
           >
-            <img
-              src={src}
-              alt={alt}
-              draggable={false}
-              className="block h-auto w-auto max-h-[90vh] max-w-[90vw] cursor-default rounded-lg object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
+            {video ? (
+              <video
+                src={video}
+                aria-label={alt}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="block h-auto w-auto max-h-[90vh] max-w-[90vw] cursor-default rounded-lg object-contain"
+                onClick={(e) => e.stopPropagation()}
+              />
+            ) : (
+              <img
+                src={src}
+                alt={alt}
+                draggable={false}
+                className="block h-auto w-auto max-h-[90vh] max-w-[90vw] cursor-default rounded-lg object-contain"
+                onClick={(e) => e.stopPropagation()}
+              />
+            )}
           </div>
         </div>
       )}
