@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parsePngDimensions, parseGifDimensions } from './gen-image-dims.mjs';
+import { parsePngDimensions } from './gen-image-dims.mjs';
 
 /* IHDR: 8바이트 시그니처 뒤로 length(4)+"IHDR"(4)+width(4)+height(4).
    width는 offset 16, height는 offset 20에 big-endian uint32로 들어간다. */
@@ -27,19 +27,5 @@ describe('parsePngDimensions', () => {
   it('throws on a buffer without a PNG signature', () => {
     const notPng = Buffer.from('this is not a png file at all', 'ascii');
     expect(() => parsePngDimensions(notPng)).toThrow();
-  });
-});
-
-describe('parseGifDimensions', () => {
-  it('reads the logical screen size from the GIF header', () => {
-    const gif = Buffer.alloc(10);
-    gif.write('GIF89a', 0, 'ascii');
-    gif.writeUInt16LE(1600, 6);
-    gif.writeUInt16LE(900, 8);
-    expect(parseGifDimensions(gif)).toEqual({ w: 1600, h: 900 });
-  });
-
-  it('throws on a PNG buffer', () => {
-    expect(() => parseGifDimensions(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0, 0]))).toThrow();
   });
 });

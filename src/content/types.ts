@@ -3,7 +3,8 @@ export type BuildBlock =
   | { type: 'subheading'; text: string }
   | { type: 'paragraph'; text: string }
   /** narrow: 창 하나만 담은 캡처. 본문 폭으로 늘리면 화면이 확대돼 보여 좁게 둔다. */
-  | { type: 'image'; src: string; alt: string; caption?: string; narrow?: boolean };
+  /** video: 있으면 이 영상을 소리 없이 반복 재생하고 src 는 포스터로 쓴다(GIF 대신, 프레임이 부드럽고 파일이 작다). */
+  | { type: 'image'; src: string; alt: string; caption?: string; narrow?: boolean; video?: string };
 
 export interface Build {
   slug: string;
