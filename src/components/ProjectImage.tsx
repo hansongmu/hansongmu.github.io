@@ -57,7 +57,7 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
         className="relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
         style={dim ? { aspectRatio: `${dim.w} / ${dim.h}` } : undefined}
       >
-        {!loaded && (
+        {!loaded && !video && (
           <div
             aria-hidden="true"
             className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
