@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { imageDims } from '@/content/imageDims';
 
 interface ProjectImageProps {
@@ -34,6 +35,19 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
     };
   }, [open]);
 
+  // 영상은 화면에 들어오면 처음부터 돌고 나가면 멈춘다(Showcase 의 Clip 과 같음). autoPlay 만 두면
+  // Chrome 이 화면 밖에서 시작한 영상을 멈춘 채 두는 일이 있었다.
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const inView = useInView(videoRef, { amount: 0.4 });
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (inView) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    } else v.pause();
+  }, [inView]);
+
   // 크기맵이 있으면 로드 전에 종횡비를 확보해 화면 튐(CLS)을 0으로 만든다
   const dim = imageDims[src];
 
@@ -55,10 +69,10 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
         )}
         {video ? (
           <video
+            ref={videoRef}
             src={video}
             poster={src}
             aria-label={alt}
-            autoPlay
             muted
             loop
             playsInline
