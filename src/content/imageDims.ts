@@ -70,6 +70,8 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/ai-platform/308.png': { w: 2940, h: 1080 },
   '/projects/ai-platform/311.png': { w: 2880, h: 1800 },
   '/projects/ai-platform/312.png': { w: 3600, h: 2100 },
+  '/projects/ai-platform/319.png': { w: 2680, h: 1648 },
+  '/projects/ai-platform/320.png': { w: 1660, h: 730 },
   '/projects/attach-ai-summary/pms-files.png': { w: 3840, h: 2160 },
   '/projects/attendance/115.png': { w: 1600, h: 900 },
   '/projects/attendance/43.png': { w: 1895, h: 943 },
