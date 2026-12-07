@@ -11,9 +11,9 @@ import { profile } from '@/content/profile';
 
 const SECTIONS = [
   { id: 'about', text: 'About' },
-  { id: 'ai', text: 'AI', accent: true },
   { id: 'career', text: 'Career' },
   { id: 'tech', text: 'Tech' },
+  { id: 'ai', text: 'AI', accent: true },
   { id: 'projects', text: 'Projects' },
   { id: 'other', text: 'Other' },
 ];
@@ -27,9 +27,9 @@ export default function Home() {
       </div>
       <div className="min-w-0 flex-1 space-y-[72px] pb-20 pt-14 lg:py-20">
         <Intro />
-        <AiList entries={getAiEntries()} />
         <Career />
         <TechStack />
+        <AiList entries={getAiEntries()} />
         <BuildList builds={getProjectBuilds()} id="projects" />
         <BuildList builds={getOtherBuilds()} id="other" title="Other" />
         <p className="text-[13px] text-neutral-400">© 2026 {profile.name}</p>
