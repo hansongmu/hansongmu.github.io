@@ -19,7 +19,7 @@ export const builds: Build[] = [
       { type: 'heading', text: '저장' },
       { type: 'paragraph', text: '저장할 때는 바뀐 도형만 원본에 덧씌우고, 손대지 않은 부분은 원본 그대로 둡니다. 저장하면서 도면의 객체가 사라지는 일이 없게 하려는 것입니다.' },
       { type: 'heading', text: 'AI' },
-      { type: 'image', src: '/projects/zeus-cad/322.gif', alt: 'AI 패널에 플랜지 부품도를 요청하자 도면층, 원, 중심선, 해치, 치수, 표가 차례로 그려지고, 되돌리기 한 번에 모두 사라졌다가 다시 살아나는 화면', caption: 'AI 패널 - 요청 하나로 부품도를 그리고 되돌리기 한 번으로 취소' },
+      { type: 'image', src: '/projects/zeus-cad/329.png', video: '/projects/zeus-cad/328.mp4', alt: 'AI 패널에 플랜지 부품도를 요청하자 도면층, 원, 중심선, 해치, 치수, 표가 차례로 그려지고, 되돌리기 한 번에 모두 사라졌다가 다시 살아나는 화면', caption: 'AI 패널 - 요청 하나로 부품도를 그리고 되돌리기 한 번으로 취소' },
       { type: 'paragraph', text: 'AI 패널에 문장으로 요청하면 리본 단추나 명령창과 같은 명령으로 그리고 고칩니다. 그래서 AI가 한 작업도 되돌리기 한 번으로 통째로 취소됩니다.' },
       { type: 'paragraph', text: 'AI에게는 도면 파일을 보내지 않고, 선택한 도형과 도면층 목록 같은 요약만 줍니다. 많은 객체를 한꺼번에 바꾸거나 지우는 요청은 몇 개가 바뀌는지 먼저 보여 주고 확인을 받습니다.' },
     ],
