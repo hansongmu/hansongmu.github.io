@@ -109,7 +109,7 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/crm/40.png': { w: 372, h: 819 },
   '/projects/crm/41.png': { w: 372, h: 819 },
   '/projects/crm/42.png': { w: 370, h: 813 },
-  '/projects/esg-portal/258.png': { w: 2880, h: 1800 },
+  '/projects/esg-portal/258.png': { w: 2880, h: 2120 },
   '/projects/esg-portal/259.png': { w: 2880, h: 1800 },
   '/projects/esg-portal/260.png': { w: 2880, h: 1800 },
   '/projects/esg-portal/261.png': { w: 2880, h: 1800 },
