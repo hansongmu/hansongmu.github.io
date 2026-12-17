@@ -25,7 +25,7 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/ai-platform/127.png': { w: 2880, h: 1800 },
   '/projects/ai-platform/128.png': { w: 2880, h: 1800 },
   '/projects/ai-platform/129.png': { w: 2880, h: 1800 },
-  '/projects/ai-platform/130.png': { w: 2880, h: 1800 },
+  '/projects/ai-platform/130.png': { w: 4320, h: 1635 },
   '/projects/ai-platform/131.png': { w: 3840, h: 2160 },
   '/projects/ai-platform/132.png': { w: 2880, h: 1800 },
   '/projects/ai-platform/133.png': { w: 3840, h: 2160 },
