@@ -21,7 +21,7 @@ describe('parsePngDimensions', () => {
   /* 실제 캡처 한 장으로 파서를 확인한다. 화면을 재캡처하면 이 숫자도 함께 고친다. */
   it('reads the true dimensions of a real project screenshot', () => {
     const png = readFileSync(new URL('../public/projects/ai-platform/119.png', import.meta.url));
-    expect(parsePngDimensions(png)).toEqual({ w: 2880, h: 1800 });
+    expect(parsePngDimensions(png)).toEqual({ w: 3840, h: 2160 });
   });
 
   it('throws on a buffer without a PNG signature', () => {
