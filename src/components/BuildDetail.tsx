@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { Build } from '@/content/types';
 import { FadeIn } from './FadeIn';
+import { ImageGallery } from './ImageGallery';
+import { isWide } from './imageLayout';
 import { ProjectImage } from './ProjectImage';
 import { SectionIndex } from './SectionIndex';
 import { Showcase } from './Showcase';
@@ -113,11 +115,25 @@ export function BuildDetail({ build }: { build: Build }) {
               const { block, key } = seg.items[0];
               return (
                 <div key={key} className={block.narrow ? 'mx-auto max-w-[560px]' : breakout}>
-                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} full={key === 0} />
                 </div>
               );
             }
-            // 연속 이미지는 그리드로. 2장과 4장은 2열, 나머지는 3열이라 마지막 줄에 한 장만 남지 않는다
+            // PC 화면을 반 폭으로 나란히 두면 글자가 읽히지 않는다. 두 장은 위아래로, 세 장부터는 골라 보게 한다
+            if (seg.items.some(({ block }) => isWide(block.src))) {
+              return (
+                <div key={seg.items[0].key} className={`space-y-6 ${breakout}`}>
+                  {seg.items.length > 2 ? (
+                    <ImageGallery items={seg.items.map(({ block }) => block)} />
+                  ) : (
+                    seg.items.map(({ block, key }) => (
+                      <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                    ))
+                  )}
+                </div>
+              );
+            }
+            // 나머지 연속 이미지는 그리드로. 2장과 4장은 2열, 나머지는 3열이라 마지막 줄에 한 장만 남지 않는다
             const cols = seg.items.length % 2 === 0 && seg.items.length < 6 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
             return (
               <div key={seg.items[0].key} className={`grid gap-3 ${cols} ${breakout}`}>
