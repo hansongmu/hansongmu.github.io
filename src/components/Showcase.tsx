@@ -44,8 +44,7 @@ function Stat({ value, unit, label, delay }: { value: number; unit: string; labe
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    if (reduce) return setN(value);
-    const c = animate(0, value, { duration: 1.4, delay, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
+    const c = animate(0, value, { duration: reduce ? 0 : 1.4, delay: reduce ? 0 : delay, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, reduce, value, delay]);
   return (

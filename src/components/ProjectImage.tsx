@@ -2,21 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { imageCrops } from '@/content/imageCrops';
 import { imageDims } from '@/content/imageDims';
-import { displayWidth } from './imageLayout';
+import { displayWidth, isDiagram, isPhone, shotSrc, shown } from './imageLayout';
 
 interface ProjectImageProps {
   src: string;
   alt: string;
   caption?: string;
   video?: string;
-  /** 잘라 보여 주지 않고 화면 전체를 둔다(글의 대표 화면). */
-  full?: boolean;
+  /** 글의 대표 화면. 창 아래쪽을 바탕 끝에 붙인다. */
+  hero?: boolean;
 }
 
 /* ai-app ImageZoom과 동일한 라이트박스 — radix 없이 같은 룩앤필/동작을 재현 */
-export function ProjectImage({ src, alt, caption, video, full }: ProjectImageProps) {
+export function ProjectImage({ src, alt, caption, video, hero }: ProjectImageProps) {
   const [open, setOpen] = useState(false);
   const [actual, setActual] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -55,8 +54,9 @@ export function ProjectImage({ src, alt, caption, video, full }: ProjectImagePro
 
   // 크기맵이 있으면 로드 전에 종횡비를 확보해 화면 튐(CLS)을 0으로 만든다
   const dim = imageDims[src];
-  const crop = full || video ? undefined : imageCrops[src];
-  const box = crop ? { w: crop[2], h: crop[3] } : dim;
+  const box = video ? dim : shown(src);
+  const diagram = isDiagram(src);
+  const phone = isPhone(src);
 
   const openZoom = () => {
     setActual(false);
@@ -64,66 +64,72 @@ export function ProjectImage({ src, alt, caption, video, full }: ProjectImagePro
   };
 
   return (
-    <figure className="mx-auto w-full" style={{ maxWidth: displayWidth(src, full || !!video) }}>
+    <figure className="w-full">
+      {/* 화면을 옅은 바탕 위에 띄운 창처럼 둔다. 구성도는 띄우지 않고 흰 바탕에 놓는다 */}
       <div
-        className="relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
-        style={box ? { aspectRatio: `${box.w} / ${box.h}` } : undefined}
+        className={`overflow-hidden rounded-xl border border-black/[0.06] ${
+          diagram
+            ? 'bg-white p-3 sm:p-6'
+            : hero && !phone
+              ? 'bg-gradient-to-b from-[#eef1f6] to-[#dfe4ec] px-3 pt-4 sm:px-10 sm:pt-10'
+              : 'bg-[#f3f3f5] p-3 sm:p-7'
+        }`}
       >
-        {!loaded && !video && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
-            style={{
-              backgroundImage:
-                'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
-            }}
-          />
-        )}
-        {video ? (
-          <video
-            ref={videoRef}
-            src={video}
-            poster={src}
-            aria-label={alt}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="block w-full cursor-zoom-in"
-            onLoadedData={() => setLoaded(true)}
-            onClick={openZoom}
-          />
-        ) : (
-          // 정적 export: next/image 대신 일반 img 사용
-          <img
-            ref={imgRef}
-            src={src}
-            alt={alt}
-            // 상세 페이지 한 장에 이미지가 최대 36장(ai-platform)이고 스크린샷 한 장이
-            // 500~700KB 다. lazy 가 없으면 진입 즉시 전부 내려받아 초기 로딩이 길어진다.
-            // aspectRatio 를 미리 잡아 두므로(imageDims) lazy 를 켜도 CLS 는 0 이다.
-            loading="lazy"
-            decoding="async"
-            className={`cursor-zoom-in transition-opacity duration-500 ${
-              crop ? 'absolute max-w-none' : 'w-full'
-            } ${loaded ? 'opacity-100' : 'opacity-0'}`}
-            style={
-              crop && dim
-                ? {
-                    width: `${(dim.w / crop[2]) * 100}%`,
-                    left: `${(-crop[0] / crop[2]) * 100}%`,
-                    top: `${(-crop[1] / crop[3]) * 100}%`,
-                  }
-                : undefined
-            }
-            onLoad={() => setLoaded(true)}
-            onError={() => setLoaded(true)}
-            onClick={openZoom}
-          />
-        )}
+        <button
+          type="button"
+          aria-label={`${alt} 크게 보기`}
+          onClick={openZoom}
+          className={`relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-white ${
+            diagram
+              ? ''
+              : `shadow-[0_0_0_1px_rgba(15,23,42,0.07),0_12px_32px_-8px_rgba(15,23,42,0.18)] ${
+                  phone ? 'rounded-[20px]' : hero ? 'rounded-t-[10px]' : 'rounded-[10px]'
+                }`
+          }`}
+          style={{
+            maxWidth: displayWidth(src),
+            aspectRatio: box ? `${box.w} / ${box.h}` : undefined,
+          }}
+        >
+          {!loaded && !video && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
+              }}
+            />
+          )}
+          {video ? (
+            <video
+              ref={videoRef}
+              src={video}
+              poster={src}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="block w-full"
+            />
+          ) : (
+            // 정적 export: next/image 대신 일반 img 사용. 본문에는 줄인 webp 를 쓰고 원본은 크게 볼 때만 받는다
+            <img
+              ref={imgRef}
+              src={shotSrc(src)}
+              alt={alt}
+              // 대표 화면은 첫 화면에 보이므로 바로 받고, 나머지는 가까이 왔을 때 받는다
+              loading={hero ? 'eager' : 'lazy'}
+              fetchPriority={hero ? 'high' : 'auto'}
+              decoding="async"
+              className={`block w-full transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+            />
+          )}
+        </button>
       </div>
       {caption && (
-        <figcaption className="mt-2 text-center text-xs text-neutral-400">
+        <figcaption className="mt-2.5 text-center text-[13px] leading-[1.5] text-neutral-500">
           {caption}
         </figcaption>
       )}

@@ -144,10 +144,9 @@ export const aiWorks: Build[] = [
     tech: 'OpenAI API · Next.js · Node.js · MSSQL',
     partOf: { title: '사내 BI 플랫폼', href: '/projects/bi' },
     blocks: [
-      { type: 'image', src: '/projects/bi/166.png', alt: '자연어 데이터 조회 진입 화면', caption: '자연어 데이터 조회' },
+      { type: 'image', src: '/projects/bi/164.png', alt: '자연어 데이터 조회 진입 화면', caption: '자연어 데이터 조회' },
       { type: 'heading', text: '개요' },
       { type: 'paragraph', text: '자연어 질문을 받아 알맞은 데이터셋과 차원, 측정값을 골라 조회하고, 결과를 미리보기 표로 돌려주는 BI 기능입니다.' },
-      { type: 'image', src: '/projects/bi/164.png', alt: '자연어 데이터 조회 입력 화면' },
       { type: 'heading', text: '조회 범위' },
       { type: 'paragraph', text: 'LLM이 하는 일은 도구 하나를 호출해 데이터셋과 차원, 측정값, 필터를 고르는 데까지입니다. SQL을 쓰게 두지 않아 조회가 등록된 메타 밖으로 나가지 않습니다.' },
       { type: 'heading', text: '검증과 재시도' },
