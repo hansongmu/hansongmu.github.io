@@ -3,17 +3,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { imageDims } from '@/content/imageDims';
+import { displayWidth, isDiagram, isPhone, shotSrc, shown } from './imageLayout';
 
 interface ProjectImageProps {
   src: string;
   alt: string;
   caption?: string;
   video?: string;
+  /** 글의 대표 화면. 창 아래쪽을 바탕 끝에 붙인다. */
+  hero?: boolean;
 }
 
 /* ai-app ImageZoom과 동일한 라이트박스 — radix 없이 같은 룩앤필/동작을 재현 */
-export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
+export function ProjectImage({ src, alt, caption, video, hero }: ProjectImageProps) {
   const [open, setOpen] = useState(false);
+  const [actual, setActual] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -50,59 +54,82 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
 
   // 크기맵이 있으면 로드 전에 종횡비를 확보해 화면 튐(CLS)을 0으로 만든다
   const dim = imageDims[src];
+  const box = video ? dim : shown(src);
+  const diagram = isDiagram(src);
+  const phone = isPhone(src);
+
+  const openZoom = () => {
+    setActual(false);
+    setOpen(true);
+  };
 
   return (
-    <figure>
+    <figure className="w-full">
+      {/* 화면을 옅은 바탕 위에 띄운 창처럼 둔다. 구성도는 띄우지 않고 흰 바탕에 놓는다 */}
       <div
-        className="relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
-        style={dim ? { aspectRatio: `${dim.w} / ${dim.h}` } : undefined}
+        className={`overflow-hidden rounded-xl border border-black/[0.06] ${
+          diagram
+            ? 'bg-white p-3 sm:p-6'
+            : hero && !phone
+              ? 'bg-gradient-to-b from-[#eef1f6] to-[#dfe4ec] px-3 pt-4 sm:px-10 sm:pt-10'
+              : 'bg-[#f3f3f5] p-3 sm:p-7'
+        }`}
       >
-        {!loaded && !video && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
-            style={{
-              backgroundImage:
-                'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
-            }}
-          />
-        )}
-        {video ? (
-          <video
-            ref={videoRef}
-            src={video}
-            poster={src}
-            aria-label={alt}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="block w-full cursor-zoom-in"
-            onLoadedData={() => setLoaded(true)}
-            onClick={() => setOpen(true)}
-          />
-        ) : (
-          // 정적 export: next/image 대신 일반 img 사용
-          <img
-            ref={imgRef}
-            src={src}
-            alt={alt}
-            // 상세 페이지 한 장에 이미지가 최대 36장(ai-platform)이고 스크린샷 한 장이
-            // 500~700KB 다. lazy 가 없으면 진입 즉시 전부 내려받아 초기 로딩이 길어진다.
-            // aspectRatio 를 미리 잡아 두므로(imageDims) lazy 를 켜도 CLS 는 0 이다.
-            loading="lazy"
-            decoding="async"
-            className={`w-full cursor-zoom-in transition-opacity duration-500 ${
-              loaded ? 'opacity-100' : 'opacity-0'
-            }`}
-            onLoad={() => setLoaded(true)}
-            onError={() => setLoaded(true)}
-            onClick={() => setOpen(true)}
-          />
-        )}
+        <button
+          type="button"
+          aria-label={`${alt} 크게 보기`}
+          onClick={openZoom}
+          className={`relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-white ${
+            diagram
+              ? ''
+              : `shadow-[0_0_0_1px_rgba(15,23,42,0.07),0_12px_32px_-8px_rgba(15,23,42,0.18)] ${
+                  phone ? 'rounded-[20px]' : hero ? 'rounded-t-[10px]' : 'rounded-[10px]'
+                }`
+          }`}
+          style={{
+            maxWidth: displayWidth(src),
+            aspectRatio: box ? `${box.w} / ${box.h}` : undefined,
+          }}
+        >
+          {!loaded && !video && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
+              }}
+            />
+          )}
+          {video ? (
+            <video
+              ref={videoRef}
+              src={video}
+              poster={src}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="block w-full"
+            />
+          ) : (
+            // 정적 export: next/image 대신 일반 img 사용. 본문에는 줄인 webp 를 쓰고 원본은 크게 볼 때만 받는다
+            <img
+              ref={imgRef}
+              src={shotSrc(src)}
+              alt={alt}
+              // 대표 화면은 첫 화면에 보이므로 바로 받고, 나머지는 가까이 왔을 때 받는다
+              loading={hero ? 'eager' : 'lazy'}
+              fetchPriority={hero ? 'high' : 'auto'}
+              decoding="async"
+              className={`block w-full transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+            />
+          )}
+        </button>
       </div>
       {caption && (
-        <figcaption className="mt-2 text-center text-xs text-neutral-400">
+        <figcaption className="mt-2.5 text-center text-[13px] leading-[1.5] text-neutral-500">
           {caption}
         </figcaption>
       )}
@@ -136,8 +163,21 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
               />
             </svg>
           </button>
+          {!video && dim && (
+            <button
+              type="button"
+              className="fixed right-[70px] top-5 z-[10001] h-10 cursor-pointer rounded-full bg-black/50 px-4 text-sm text-white hover:bg-black/70"
+              onClick={() => setActual((v) => !v)}
+            >
+              {actual ? '화면에 맞추기' : '원본 크기'}
+            </button>
+          )}
           <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center px-[5vw] py-[5vh] outline-none"
+            className={
+              actual
+                ? 'fixed inset-0 z-[9999] overflow-auto outline-none'
+                : 'fixed inset-0 z-[9999] flex items-center justify-center px-[5vw] py-[5vh] outline-none'
+            }
             onClick={() => setOpen(false)}
           >
             {video ? (
@@ -156,8 +196,17 @@ export function ProjectImage({ src, alt, caption, video }: ProjectImageProps) {
                 src={src}
                 alt={alt}
                 draggable={false}
-                className="block h-auto w-auto max-h-[90vh] max-w-[90vw] cursor-default rounded-lg object-contain"
-                onClick={(e) => e.stopPropagation()}
+                // 원본 크기: 이미지 한 픽셀을 모니터 한 픽셀에 맞춰 다시 줄이지 않는다
+                style={actual && dim ? { width: dim.w / window.devicePixelRatio } : undefined}
+                className={
+                  actual
+                    ? 'mx-auto block h-auto max-w-none cursor-zoom-out'
+                    : 'block h-auto w-auto max-h-[90vh] max-w-[90vw] cursor-zoom-in rounded-lg object-contain'
+                }
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActual((v) => !v);
+                }}
               />
             )}
           </div>

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { Build } from '@/content/types';
 import { FadeIn } from './FadeIn';
+import { ImageGallery } from './ImageGallery';
+import { isWide } from './imageLayout';
 import { ProjectImage } from './ProjectImage';
 import { SectionIndex } from './SectionIndex';
 import { Showcase } from './Showcase';
@@ -33,7 +35,9 @@ function toSegments(blocks: Build['blocks']): Segment[] {
   return segments;
 }
 
-export function BuildDetail({ build }: { build: Build }) {
+type Neighbor = { title: string; href: string };
+
+export function BuildDetail({ build, prev, next }: { build: Build; prev?: Neighbor; next?: Neighbor }) {
   const sections = build.blocks
     .map((block, i) =>
       block.type === 'heading' ? { id: headingId(block.text, i), text: block.text } : null,
@@ -47,7 +51,7 @@ export function BuildDetail({ build }: { build: Build }) {
       <SectionIndex items={sections} />
       <FadeIn>
         <header>
-          <h1 className="text-[17px] font-bold leading-[1.7] text-neutral-900">
+          <h1 className="text-[24px] font-bold leading-[1.4] tracking-[-0.02em] text-neutral-900">
             {build.title}
           </h1>
           <dl className="mt-6 space-y-2.5 text-sm">
@@ -113,11 +117,25 @@ export function BuildDetail({ build }: { build: Build }) {
               const { block, key } = seg.items[0];
               return (
                 <div key={key} className={block.narrow ? 'mx-auto max-w-[560px]' : breakout}>
-                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} hero={key === 0} />
                 </div>
               );
             }
-            // 연속 이미지는 그리드로. 2장과 4장은 2열, 나머지는 3열이라 마지막 줄에 한 장만 남지 않는다
+            // PC 화면을 반 폭으로 나란히 두면 글자가 읽히지 않는다. 두 장은 위아래로, 세 장부터는 골라 보게 한다
+            if (seg.items.some(({ block }) => isWide(block.src))) {
+              return (
+                <div key={seg.items[0].key} className={`space-y-6 ${breakout}`}>
+                  {seg.items.length > 2 ? (
+                    <ImageGallery items={seg.items.map(({ block }) => block)} />
+                  ) : (
+                    seg.items.map(({ block, key }) => (
+                      <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                    ))
+                  )}
+                </div>
+              );
+            }
+            // 나머지 연속 이미지는 그리드로. 2장과 4장은 2열, 나머지는 3열이라 마지막 줄에 한 장만 남지 않는다
             const cols = seg.items.length % 2 === 0 && seg.items.length < 6 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
             return (
               <div key={seg.items[0].key} className={`grid gap-3 ${cols} ${breakout}`}>
@@ -129,12 +147,11 @@ export function BuildDetail({ build }: { build: Build }) {
           }
           const { block, key } = seg;
           if (block.type === 'heading') {
-            // space-y-6(v4: 자식 mb 24px)를 mb-5가 덮어써 아래 20px — 위는 이전 형제 mb 24px + pt-2 = 32px
             return (
               <h2
                 key={key}
                 id={headingId(block.text, key)}
-                className="mb-5 pt-2 scroll-mt-20 text-[16px] font-semibold text-neutral-900"
+                className="mb-4 pt-8 scroll-mt-12 text-[20px] font-bold leading-[1.5] tracking-[-0.01em] text-neutral-900"
               >
                 {block.text}
               </h2>
@@ -142,14 +159,14 @@ export function BuildDetail({ build }: { build: Build }) {
           }
           if (block.type === 'subheading') {
             return (
-              <h3 key={key} className="pt-2 text-[15px] font-medium text-neutral-800">
+              <h3 key={key} className="mb-2.5 pt-3 text-[16px] font-semibold leading-[1.6] text-neutral-900">
                 {block.text}
               </h3>
             );
           }
           if (block.type === 'paragraph') {
             return (
-              <p key={key} className="text-[15px] leading-[1.6] text-[#333]">
+              <p key={key} className="text-[16px] leading-[1.75] text-[#333]">
                 {block.text}
               </p>
             );
@@ -158,6 +175,26 @@ export function BuildDetail({ build }: { build: Build }) {
         })}
         {build.showcase && <Showcase data={build.showcase} />}
       </div>
+
+      {(prev || next) && (
+        <nav aria-label="다른 글" className="mt-20 grid gap-3 border-t border-neutral-200 pt-8 sm:grid-cols-2">
+          {[prev && { ...prev, label: '이전 글' }, next && { ...next, label: '다음 글' }].map(
+            (n) =>
+              n && (
+                <Link
+                  key={n.label}
+                  href={n.href}
+                  className={`rounded-xl bg-surface px-5 py-4 transition-colors hover:bg-neutral-200/70 ${
+                    n.label === '다음 글' ? 'sm:col-start-2 sm:text-right' : ''
+                  }`}
+                >
+                  <span className="block text-[13px] text-neutral-500">{n.label}</span>
+                  <span className="mt-1 block text-[15px] font-semibold leading-[1.5] text-neutral-900">{n.title}</span>
+                </Link>
+              ),
+          )}
+        </nav>
+      )}
     </article>
   );
 }
