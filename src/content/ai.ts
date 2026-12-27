@@ -210,6 +210,7 @@ export const aiWorks: Build[] = [
       { type: 'image', src: '/projects/phone-voice/334.png', alt: '명령을 듣는 화면 - 휴대폰 화면 위쪽 카메라 자리에 듣는 중 표시', caption: '명령 듣기 - 화면 위쪽에 듣는 중 표시' },
       { type: 'image', src: '/projects/phone-voice/335.png', alt: 'Claude가 휴대폰을 조작하는 화면 - 위쪽에 지금 하는 동작, 아래쪽에 멈추기 단추', caption: 'Claude가 조작 - 지금 하는 동작과 멈추기 단추' },
       { type: 'image', src: '/projects/phone-voice/336.png', alt: '허락을 묻는 카드 - 무엇을 하려는지와 거절, 허락 단추', caption: '허락 카드 - 거절이나 허락을 선택' },
+      { type: 'image', src: '/projects/phone-voice/337.png', alt: '선택 카드 - 다른 작업의 질문과 고를 수 있는 단추 세 개', caption: '선택 카드 - 다른 작업의 질문에 단추로 답변' },
       { type: 'paragraph', text: '듣고 있는지, 지금 무엇을 하는지는 카메라 자리에서 펼쳐지는 작은 표시로 보여 줍니다. 쓰던 화면을 가리지 않으면서, Claude가 움직이는 동안에는 언제든 멈출 수 있습니다.' },
       { type: 'heading', text: '실행 전 확인' },
       { type: 'paragraph', text: '보내기, 결제, 삭제, 설정 변경은 실행하기 전에 소리로 물어보고 답을 듣습니다. PC의 다른 작업이 휴대폰을 쓰려고 할 때도 카드로 먼저 허락을 받습니다.' },

@@ -156,6 +156,7 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/phone-voice/334.png': { w: 720, h: 1560 },
   '/projects/phone-voice/335.png': { w: 720, h: 1560 },
   '/projects/phone-voice/336.png': { w: 720, h: 1560 },
+  '/projects/phone-voice/337.png': { w: 720, h: 1560 },
   '/projects/pms/139.png': { w: 2500, h: 1244 },
   '/projects/pms/140.png': { w: 2500, h: 1620 },
   '/projects/pms/184.png': { w: 3840, h: 2160 },
