@@ -6,10 +6,12 @@ export function BuildList({
   builds,
   title = 'Projects',
   id,
+  basePath,
 }: {
   builds: Build[];
   title?: string;
   id: string;
+  basePath?: string;
 }) {
   return (
     <section id={id} className="scroll-mt-24">
@@ -18,7 +20,7 @@ export function BuildList({
       </FadeIn>
       <ul className="-mx-3.5 mt-4 space-y-2">
         {builds.map((b, i) => (
-          <BuildListItem key={b.slug} build={b} index={i} />
+          <BuildListItem key={b.slug} build={b} index={i} basePath={basePath} />
         ))}
       </ul>
     </section>

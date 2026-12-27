@@ -48,8 +48,8 @@ function Stat({ value, unit, label, delay }: { value: number; unit: string; labe
     return () => c.stop();
   }, [inView, reduce, value, delay]);
   return (
-    <div ref={ref} className="rounded-xl bg-neutral-100/80 px-5 py-5">
-      <p className="text-[28px] font-bold tabular-nums tracking-tight text-neutral-900 sm:text-[30px]">
+    <div ref={ref} className="rounded-xl bg-neutral-100/80 px-4 py-5 sm:px-5">
+      <p className="whitespace-nowrap text-[24px] font-bold tabular-nums tracking-tight text-neutral-900 sm:text-[30px]">
         {n.toLocaleString('ko-KR')}
         <span className="ml-0.5 text-[15px] font-semibold text-neutral-500">{unit}</span>
       </p>
@@ -73,7 +73,7 @@ export function Showcase({ data }: { data: ShowcaseData }) {
         <Clip item={data.hero} loop />
       </m.div>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {data.stats.map((s, i) => (
           <Stat key={s.label} {...s} delay={i * 0.12} />
         ))}

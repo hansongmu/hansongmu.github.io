@@ -64,9 +64,19 @@ export function getBuildsByRecencyDesc(): Build[] {
    BI 와 경비지출은 본체가 업무 시스템이라 Projects 에 그대로 남기고,
    그 안의 AI 부분만 AI 섹션에서 따로 연다(→ content/ai.ts). */
 export function getProjectBuilds(): Build[] {
-  return getBuildsByRecencyDesc().filter((b) => !b.other);
+  return getBuildsByRecencyDesc().filter((b) => !b.other && !b.software);
+}
+
+/** Software 목록. 시작 연월이 거의 같아 builds.ts 에 적은 순서를 그대로 쓴다. */
+export function getSoftwareBuilds(): Build[] {
+  return builds.filter((b) => b.software);
 }
 
 export function getOtherBuilds(): Build[] {
   return getBuildsByRecencyDesc().filter((b) => b.other);
+}
+
+/** 홈에 보이는 차례. 상세 화면의 이전 글, 다음 글이 이 순서를 따른다. */
+export function getBuildsInHomeOrder(): Build[] {
+  return [...getSoftwareBuilds(), ...getProjectBuilds(), ...getOtherBuilds()];
 }

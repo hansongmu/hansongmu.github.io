@@ -22,6 +22,16 @@ export function getAiEntries(): AiEntry[] {
   const platform = getBuildBySlug('ai-platform');
   return [
     ...(platform ? [{ build: platform, basePath: '/projects' }] : []),
-    ...aiWorks.map((build) => ({ build, basePath: '/ai' })),
+    ...getAiFeatureWorks().map((build) => ({ build, basePath: '/ai' })),
   ];
+}
+
+/** 사내 시스템 안에서 한 AI 작업. */
+export function getAiFeatureWorks(): Build[] {
+  return aiWorks.filter((w) => !w.personal);
+}
+
+/** 혼자 쓰려고 만든 것. 주소는 예전 링크가 깨지지 않게 /ai 를 그대로 쓴다. */
+export function getPersonalWorks(): Build[] {
+  return aiWorks.filter((w) => w.personal);
 }

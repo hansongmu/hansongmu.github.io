@@ -19,6 +19,10 @@ export interface Build {
   partOf?: { title: string; href: string };
   /** Projects 대신 Other 목록에 둔다. 번외 작업이나 공용 컴포넌트처럼 한 시스템으로 세기 어려운 것. */
   other?: boolean;
+  /** Projects 대신 Software 목록에 둔다. 업무 시스템이 아니라 설치하거나 열어서 쓰는 프로그램. */
+  software?: boolean;
+  /** AI 대신 Personal 목록에 둔다. 회사 시스템이 아니라 혼자 쓰려고 만든 것. */
+  personal?: boolean;
   blocks: BuildBlock[];
   /** 본문 뒤에 크게 보여 줄 화면 모음(발표 자료처럼 그림이 주인공인 글). 영상은 화면에 들어오면 재생한다. */
   showcase?: Showcase;

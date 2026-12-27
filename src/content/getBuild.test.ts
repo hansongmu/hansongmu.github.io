@@ -6,12 +6,15 @@ import {
   getBuildsByRecencyDesc,
   getProjectBuilds,
   getOtherBuilds,
+  getSoftwareBuilds,
+  getBuildsInHomeOrder,
   lastActivityOf,
   startOf,
   latestPhaseStartOf,
   summaryOf,
 } from './getBuild';
 import { aiWorks } from './ai';
+import { getAiEntries, getPersonalWorks } from './getAiWork';
 import { builds } from './builds';
 import { techStack } from './techStack';
 import { techIcons } from '../components/techIcons';
@@ -41,7 +44,7 @@ describe('getAllBuildSlugs', () => {
     expect(slugs).toContain('esg-portal');
     expect(slugs).toContain('group-collab');
     expect(slugs).toContain('brity-plus');
-    expect(slugs).toHaveLength(21);
+    expect(slugs).toHaveLength(22);
   });
 });
 
@@ -129,13 +132,25 @@ describe('getProjectBuilds', () => {
   });
 });
 
+describe('getSoftwareBuilds', () => {
+  it('lists each program once, outside the project list', () => {
+    const software = getSoftwareBuilds().map((b) => b.slug);
+    expect(software).toEqual(['zeus-office', 'zeus-design', 'zeus-3d-plm', 'zeus-cad', 'zeus-creo']);
+    expect(getProjectBuilds().filter((b) => software.includes(b.slug))).toEqual([]);
+  });
+
+  it('keeps every build reachable from the home order', () => {
+    expect(getBuildsInHomeOrder().map((b) => b.slug).sort()).toEqual(getAllBuildSlugs().sort());
+  });
+});
+
 describe('getOtherBuilds', () => {
   it('moves side work out of the project list', () => {
     const projects = getProjectBuilds().map((b) => b.slug);
     const other = getOtherBuilds().map((b) => b.slug);
     expect(other).toEqual(expect.arrayContaining(['brity-plus', 'shared-editor-viewer']));
     expect(projects).not.toContain('brity-plus');
-    expect(projects.length + other.length).toBe(getAllBuildSlugs().length);
+    expect(projects.length + getSoftwareBuilds().length + other.length).toBe(getAllBuildSlugs().length);
   });
 });
 
@@ -143,6 +158,13 @@ describe('summaryOf', () => {
   it('takes only the first sentence of the first paragraph', () => {
     const blocks = [{ type: 'paragraph' as const, text: 'A를 만든 시스템입니다.. 둘째 문장입니다.' }];
     expect(summaryOf({ slug: 'x', title: 'x', category: 'x', blocks })).toBe('A를 만든 시스템입니다.');
+  });
+});
+
+describe('getPersonalWorks', () => {
+  it('keeps personal tools out of the AI list', () => {
+    expect(getPersonalWorks().map((b) => b.slug)).toEqual(['session-dashboard', 'phone-voice']);
+    expect(getAiEntries().some((e) => e.build.personal)).toBe(false);
   });
 });
 

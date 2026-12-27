@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAiWorkBySlug, getAllAiWorkSlugs } from '@/content/getAiWork';
-import { aiWorks } from '@/content/ai';
+import { getAiFeatureWorks, getAiWorkBySlug, getAllAiWorkSlugs, getPersonalWorks } from '@/content/getAiWork';
 import { BuildDetail } from '@/components/BuildDetail';
 import { SITE_URL } from '@/content/site';
 
@@ -47,7 +46,7 @@ export default async function BuildPage({
   const { slug } = await params;
   const build = getAiWorkBySlug(slug);
   if (!build) notFound();
-  const list = aiWorks;
+  const list = build.personal ? getPersonalWorks() : getAiFeatureWorks();
   const at = list.findIndex((b) => b.slug === slug);
   const link = (i: number) => list[i] && { title: list[i].title, href: `/ai/${list[i].slug}/` };
   return <BuildDetail build={build} prev={link(at - 1)} next={link(at + 1)} />;

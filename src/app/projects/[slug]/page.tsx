@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getBuildBySlug, getAllBuildSlugs, getBuildsByRecencyDesc } from '@/content/getBuild';
+import { getBuildBySlug, getAllBuildSlugs, getBuildsInHomeOrder } from '@/content/getBuild';
 import { BuildDetail } from '@/components/BuildDetail';
 import { SITE_URL } from '@/content/site';
 
@@ -46,7 +46,7 @@ export default async function BuildPage({
   const { slug } = await params;
   const build = getBuildBySlug(slug);
   if (!build) notFound();
-  const list = getBuildsByRecencyDesc();
+  const list = getBuildsInHomeOrder();
   const at = list.findIndex((b) => b.slug === slug);
   const link = (i: number) => list[i] && { title: list[i].title, href: `/projects/${list[i].slug}/` };
   return <BuildDetail build={build} prev={link(at - 1)} next={link(at + 1)} />;

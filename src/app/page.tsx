@@ -5,8 +5,8 @@ import { BuildList } from '@/components/BuildList';
 import { AiList } from '@/components/AiList';
 import { TechStack } from '@/components/TechStack';
 import { SectionIndex } from '@/components/SectionIndex';
-import { getOtherBuilds, getProjectBuilds } from '@/content/getBuild';
-import { getAiEntries } from '@/content/getAiWork';
+import { getOtherBuilds, getProjectBuilds, getSoftwareBuilds } from '@/content/getBuild';
+import { getAiEntries, getPersonalWorks } from '@/content/getAiWork';
 import { profile } from '@/content/profile';
 
 const SECTIONS = [
@@ -14,8 +14,10 @@ const SECTIONS = [
   { id: 'career', text: 'Career' },
   { id: 'tech', text: 'Tech' },
   { id: 'ai', text: 'AI', accent: true },
+  { id: 'software', text: 'Software' },
   { id: 'projects', text: 'Projects' },
   { id: 'other', text: 'Other' },
+  { id: 'personal', text: 'Personal' },
 ];
 
 export default function Home() {
@@ -30,8 +32,10 @@ export default function Home() {
         <Career />
         <TechStack />
         <AiList entries={getAiEntries()} />
+        <BuildList builds={getSoftwareBuilds()} id="software" title="Software" />
         <BuildList builds={getProjectBuilds()} id="projects" />
         <BuildList builds={getOtherBuilds()} id="other" title="Other" />
+        <BuildList builds={getPersonalWorks()} id="personal" title="Personal" basePath="/ai" />
         <p className="text-[13px] text-neutral-400">© 2026 {profile.name}</p>
       </div>
     </div>

@@ -58,6 +58,7 @@ export const imageCrops: Record<string, readonly [number, number, number, number
   '/projects/pms/70.png': [536, 0, 3304, 2160],
   '/projects/session-dashboard/314.png': [615, 0, 3225, 2160],
   '/projects/session-dashboard/315.png': [615, 0, 3225, 2160],
+  '/projects/session-dashboard/flow.png': [600, 0, 2120, 1700],
   '/projects/session-dashboard/316.png': [600, 0, 3240, 2080],
   '/projects/work-app-platform/100.png': [500, 0, 3340, 2160],
   '/projects/work-app-platform/147.png': [140, 90, 3700, 1300],
@@ -76,5 +77,6 @@ export const imageCrops: Record<string, readonly [number, number, number, number
   '/projects/zeus-3d-plm/structure.png': [0, 0, 3840, 700],
   '/projects/zeus-office/documents.png': [0, 0, 3840, 1760],
   '/projects/zeus-office/hwp.png': [0, 0, 3840, 1300],
-  '/projects/zeus-office/software.png': [740, 60, 2380, 1700],
+  '/projects/zeus-office/excel.png': [0, 0, 2400, 1840],
+  '/projects/zeus-design/home.png': [0, 0, 2880, 680],
 };
