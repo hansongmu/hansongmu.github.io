@@ -78,5 +78,6 @@ export const imageCrops: Record<string, readonly [number, number, number, number
   '/projects/zeus-office/documents.png': [0, 0, 3840, 1760],
   '/projects/zeus-office/hwp.png': [0, 0, 3840, 1300],
   '/projects/zeus-office/excel.png': [0, 0, 2400, 1840],
+  '/projects/zeus-office/pivot.png': [0, 0, 2400, 1040],
   '/projects/zeus-design/home.png': [0, 0, 2880, 680],
 };
