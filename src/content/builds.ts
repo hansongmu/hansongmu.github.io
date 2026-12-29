@@ -19,7 +19,7 @@ export const builds: Build[] = [
       { type: 'paragraph', text: '오픈소스인 ONLYOFFICE를 고쳐 쓰면서 여는 속도를 줄이고 필요한 기능을 바로 넣기에 한계가 있었습니다. 그래서 워드와 엑셀, 파워포인트 편집기를 Rust로 직접 만들어 옮기고 있습니다.' },
       { type: 'image', src: '/projects/zeus-office/excel.png', alt: 'ZEUS OFFICE 엑셀 편집기 - 핵심 지표 여섯 개와 추이 차트', caption: '엑셀 편집기 - 핵심 지표 현황판 (예시 데이터)' },
       { type: 'image', src: '/projects/zeus-office/pivot.png', alt: 'ZEUS OFFICE 엑셀 편집기 - 제품별, 월별 매출 피벗 테이블과 수도권만 고른 지역 슬라이서', caption: '피벗 테이블 - 슬라이서로 지역 고르기 (예시 데이터)' },
-      { type: 'paragraph', text: '엑셀에서는 피벗 테이블을 만들어 슬라이서로 거르고, 워드에서는 두 문서를 비교해 달라진 곳을 변경 내용으로 표시합니다. 세 편집기 모두 차트와 SmartArt, 펜 그리기를 넣었습니다.' },
+      { type: 'paragraph', text: '엑셀에서는 피벗 테이블로 표를 집계하고, 슬라이서로 원하는 항목만 골라 봅니다.' },
       { type: 'paragraph', text: '문서를 읽고 쪽을 나누고 화면에 그리는 일까지 직접 합니다. 같은 문서를 MS 오피스에서 연 결과와 견주며 맞춥니다.' },
       { type: 'image', src: '/projects/zeus-office/ppt.png', alt: 'ZEUS OFFICE 파워포인트 편집기 - 왼쪽 슬라이드 목록, 가운데 월간 운영 대시보드 표지', caption: '파워포인트 편집기 - 월간 운영 대시보드 (예시 데이터)' },
       { type: 'paragraph', text: '여러 사람이 한 문서를 함께 고치고, 메모를 달고 답합니다.' },
