@@ -240,6 +240,7 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/zeus-office/hwp.png': { w: 3840, h: 2160 },
   '/projects/zeus-office/pivot.png': { w: 3840, h: 1280 },
   '/projects/zeus-office/ppt.png': { w: 3840, h: 2160 },
+  '/projects/zeus-office/print.png': { w: 3840, h: 2160 },
   '/projects/zeus-office/templates.png': { w: 3840, h: 2160 },
   '/projects/zeus-office/word.png': { w: 3840, h: 2160 },
 };
