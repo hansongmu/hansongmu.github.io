@@ -45,6 +45,7 @@ export const imageCrops: Record<string, readonly [number, number, number, number
   '/projects/oneplace/144.png': [500, 130, 1800, 1590],
   '/projects/oneplace/card-book.png': [500, 0, 3340, 2160],
   '/projects/oneplace/card-read.png': [900, 120, 2040, 1920],
+  '/projects/oneplace/card-many.png': [1240, 0, 1360, 1440],
   '/projects/oneplace/card-map.png': [500, 180, 3340, 1300],
   '/projects/patent-management/109.png': [510, 112, 3330, 2048],
   '/projects/patent-management/110.png': [510, 112, 3330, 2048],

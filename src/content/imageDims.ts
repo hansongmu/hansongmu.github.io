@@ -138,6 +138,7 @@ export const imageDims: Record<string, { w: number; h: number }> = {
   '/projects/oneplace/143.png': { w: 1170, h: 2532 },
   '/projects/oneplace/144.png': { w: 3840, h: 2160 },
   '/projects/oneplace/card-book.png': { w: 3840, h: 2160 },
+  '/projects/oneplace/card-many.png': { w: 3840, h: 1440 },
   '/projects/oneplace/card-map.png': { w: 3840, h: 2160 },
   '/projects/oneplace/card-read.png': { w: 3840, h: 2160 },
   '/projects/patent-management/108.png': { w: 3840, h: 2160 },
