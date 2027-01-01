@@ -35,6 +35,7 @@ describe('getAllBuildSlugs', () => {
     const slugs = getAllBuildSlugs();
     expect(slugs).toContain('expense-management');
     expect(slugs).toContain('oneplace');
+    expect(slugs).toContain('name-card');
     expect(slugs).toContain('patent-management');
     expect(slugs).toContain('bi');
     expect(slugs).toContain('ai-platform');
@@ -44,7 +45,7 @@ describe('getAllBuildSlugs', () => {
     expect(slugs).toContain('esg-portal');
     expect(slugs).toContain('group-collab');
     expect(slugs).toContain('brity-plus');
-    expect(slugs).toHaveLength(22);
+    expect(slugs).toHaveLength(23);
   });
 });
 
@@ -106,10 +107,10 @@ describe('getBuildsByRecencyDesc', () => {
     }
   });
 
-  /* 둘 다 진행 중이면 이번 달에 시작한 그룹 협업 포털이, 7월에 다시 시작한 환경안전포털보다 앞에 온다 */
+  /* 둘 다 진행 중이면 12월에 시작한 명함첩이, 7월에 다시 시작한 환경안전포털보다 앞에 온다 */
   it('leads with the most recently started work', () => {
     const order = getBuildsByRecencyDesc().map((b) => b.slug);
-    expect(order.indexOf('group-collab')).toBeLessThan(order.indexOf('esg-portal'));
+    expect(order.indexOf('name-card')).toBeLessThan(order.indexOf('esg-portal'));
   });
 });
 
