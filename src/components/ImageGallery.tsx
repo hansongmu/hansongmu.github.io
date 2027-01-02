@@ -27,7 +27,7 @@ export function ImageGallery({ items }: { items: ImageBlock[] }) {
           </button>
         ))}
       </div>
-      <ProjectImage key={cur.src} src={cur.src} alt={cur.alt} caption={cur.caption} video={cur.video} />
+      <ProjectImage key={cur.src} src={cur.src} alt={cur.alt} caption={cur.caption} video={cur.video} pins={cur.pins} />
     </div>
   );
 }

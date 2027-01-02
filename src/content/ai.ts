@@ -164,7 +164,11 @@ export const aiWorks: Build[] = [
     tech: 'Python · React · Vite · Tailwind CSS · Claude Code',
     personal: true,
     blocks: [
-      { type: 'image', src: '/projects/session-dashboard/313.png', alt: '작업 현황판 대화 화면 - 왼쪽에 답 기다림, 메인, 고정, 작업 중으로 나뉜 세션 목록, 가운데 메인 세션이 일을 네 세션에 나눠 맡기고 결과를 받은 대화, 오른쪽 작업 티켓', caption: '대화 - 메인 세션이 일을 나눠 맡기고 결과를 받는 모습' },
+      { type: 'image', src: '/projects/session-dashboard/313.png', alt: '작업 현황판 대화 화면 - 왼쪽에 답 기다림, 메인, 고정, 작업 중으로 나뉜 세션 목록, 가운데 메인 세션이 일을 네 세션에 나눠 맡기고 결과를 받은 대화, 오른쪽 작업 티켓', caption: '대화 - 메인 세션이 일을 나눠 맡기고 결과를 받는 모습', pins: [
+        { x: 298, y: 126, label: '보기 전환' },
+        { x: 2307, y: 30, label: '모델과 강도' },
+        { x: 3400, y: 40, label: '작업 티켓' },
+      ] },
       { type: 'heading', text: '개요' },
       { type: 'paragraph', text: 'Claude Code 세션 여러 개에 일을 나눠 맡길 때 쓰는 작업 현황판입니다. 세션마다 무엇을 하고 있는지 한 화면에서 보고, 지시를 보내고, 질문에 답합니다.' },
       { type: 'paragraph', text: 'Claude Code를 터미널에서 여러 개 띄워 일하다 보니, 어느 세션이 끝났고 어느 세션이 답을 기다리는지 창을 넘겨 가며 확인해야 했습니다. 현황을 더 효율적으로 파악할 방법이 있지 않을까 해서 만들었습니다.' },

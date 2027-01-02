@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { imageDims } from '@/content/imageDims';
-import { displayWidth, isDiagram, isPhone, shotSrc, shown } from './imageLayout';
+import type { Pin } from '@/content/types';
+import { displayWidth, isDiagram, isPhone, pinAt, shotSrc, shown } from './imageLayout';
 
 interface ProjectImageProps {
   src: string;
@@ -12,10 +13,41 @@ interface ProjectImageProps {
   video?: string;
   /** 글의 대표 화면. 창 아래쪽을 바탕 끝에 붙인다. */
   hero?: boolean;
+  pins?: Pin[];
+}
+
+/* 점에서 그림 밖까지 선을 긋고 그 끝에 이름을 적는다. 누르면 그대로 크게 보기가 열리게 클릭은 흘려보낸다 */
+function PinMark({ src, pin }: { src: string; pin: Pin }) {
+  const at = pinAt(src, pin);
+  if (!at) return null;
+  const bottom = pin.at === 'bottom';
+  return (
+    <span
+      className="pointer-events-none absolute w-[1.5px] -translate-x-1/2 bg-[#0066FF]"
+      style={{
+        left: `${at.x}%`,
+        ...(bottom ? { top: `${at.y}%`, bottom: -16 } : { top: -16, bottom: `${100 - at.y}%` }),
+      }}
+    >
+      <span
+        className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#0066FF] shadow-[0_0_0_4px_rgba(0,102,255,0.22)] ${
+          bottom ? '-top-1' : '-bottom-1'
+        }`}
+      />
+      <span
+        className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-center ${
+          bottom ? 'top-full pt-1' : 'bottom-full pb-1'
+        }`}
+      >
+        <b className="block text-[11px] font-semibold leading-[1.45] text-neutral-900 sm:text-[13px]">{pin.label}</b>
+        {pin.sub && <span className="hidden text-[12px] leading-[1.45] text-neutral-500 sm:block">{pin.sub}</span>}
+      </span>
+    </span>
+  );
 }
 
 /* ai-app ImageZoom과 동일한 라이트박스 — radix 없이 같은 룩앤필/동작을 재현 */
-export function ProjectImage({ src, alt, caption, video, hero }: ProjectImageProps) {
+export function ProjectImage({ src, alt, caption, video, hero, pins = [] }: ProjectImageProps) {
   const [open, setOpen] = useState(false);
   const [actual, setActual] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -75,58 +107,67 @@ export function ProjectImage({ src, alt, caption, video, hero }: ProjectImagePro
               : 'bg-[#f3f3f5] p-3 sm:p-7'
         }`}
       >
-        <button
-          type="button"
-          aria-label={`${alt} 크게 보기`}
-          onClick={openZoom}
-          className={`relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-white ${
-            diagram
-              ? ''
-              : `shadow-[0_0_0_1px_rgba(15,23,42,0.07),0_12px_32px_-8px_rgba(15,23,42,0.18)] ${
-                  phone ? 'rounded-[20px]' : hero ? 'rounded-t-[10px]' : 'rounded-[10px]'
-                }`
+        <div
+          className={`relative mx-auto ${pins.some((p) => p.at !== 'bottom') ? 'mt-8 sm:mt-10' : ''} ${
+            pins.some((p) => p.at === 'bottom') ? 'mb-8 sm:mb-10' : ''
           }`}
-          style={{
-            maxWidth: displayWidth(src),
-            aspectRatio: box ? `${box.w} / ${box.h}` : undefined,
-          }}
+          style={{ maxWidth: displayWidth(src) }}
         >
-          {!loaded && !video && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
-              style={{
-                backgroundImage: 'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
-              }}
-            />
-          )}
-          {video ? (
-            <video
-              ref={videoRef}
-              src={video}
-              poster={src}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="block w-full"
-            />
-          ) : (
-            // 정적 export: next/image 대신 일반 img 사용. 본문에는 줄인 webp 를 쓰고 원본은 크게 볼 때만 받는다
-            <img
-              ref={imgRef}
-              src={shotSrc(src)}
-              alt={alt}
-              // 대표 화면은 첫 화면에 보이므로 바로 받고, 나머지는 가까이 왔을 때 받는다
-              loading={hero ? 'eager' : 'lazy'}
-              fetchPriority={hero ? 'high' : 'auto'}
-              decoding="async"
-              className={`block w-full transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-              onLoad={() => setLoaded(true)}
-              onError={() => setLoaded(true)}
-            />
-          )}
-        </button>
+          <button
+            type="button"
+            aria-label={`${alt} 크게 보기`}
+            onClick={openZoom}
+            className={`relative block w-full cursor-zoom-in overflow-hidden bg-white ${
+              diagram
+                ? ''
+                : `shadow-[0_0_0_1px_rgba(15,23,42,0.07),0_12px_32px_-8px_rgba(15,23,42,0.18)] ${
+                    phone ? 'rounded-[20px]' : hero ? 'rounded-t-[10px]' : 'rounded-[10px]'
+                  }`
+            }`}
+            style={{
+              aspectRatio: box ? `${box.w} / ${box.h}` : undefined,
+            }}
+          >
+            {!loaded && !video && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 animate-[shimmer_1.6s_ease-in-out_infinite] bg-[length:200%_100%]"
+                style={{
+                  backgroundImage: 'linear-gradient(90deg, #f5f5f5 25%, #e9e9e9 37%, #f5f5f5 63%)',
+                }}
+              />
+            )}
+            {video ? (
+              <video
+                ref={videoRef}
+                src={video}
+                poster={src}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="block w-full"
+              />
+            ) : (
+              // 정적 export: next/image 대신 일반 img 사용. 본문에는 줄인 webp 를 쓰고 원본은 크게 볼 때만 받는다
+              <img
+                ref={imgRef}
+                src={shotSrc(src)}
+                alt={alt}
+                // 대표 화면은 첫 화면에 보이므로 바로 받고, 나머지는 가까이 왔을 때 받는다
+                loading={hero ? 'eager' : 'lazy'}
+                fetchPriority={hero ? 'high' : 'auto'}
+                decoding="async"
+                className={`block w-full transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+                onLoad={() => setLoaded(true)}
+                onError={() => setLoaded(true)}
+              />
+            )}
+          </button>
+          {pins.map((p) => (
+            <PinMark key={p.label} src={src} pin={p} />
+          ))}
+        </div>
       </div>
       {caption && (
         <figcaption className="mt-2.5 text-center text-[13px] leading-[1.5] text-neutral-500">

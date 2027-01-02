@@ -41,6 +41,15 @@ export function displayWidth(src: string): number | undefined {
   return Math.round(Math.min(natural, (maxHeight * s.w) / s.h));
 }
 
+/** 원본 픽셀 자리를 본문에 보이는 부분에서의 위치(%)로 바꾼다. 잘린 곳이면 없다. */
+export function pinAt(src: string, { x, y }: { x: number; y: number }) {
+  const s = shown(src);
+  if (!s) return undefined;
+  const [cx, cy] = imageCrops[src] ?? [0, 0];
+  const at = { x: ((x - cx) / s.w) * 100, y: ((y - cy) / s.h) * 100 };
+  return at.x >= 0 && at.x <= 100 && at.y >= 0 && at.y <= 100 ? at : undefined;
+}
+
 /** 반 폭으로 줄이면 글자가 읽히지 않는 PC 화면인지. 휴대폰 화면과 작은 창은 아니다. */
 export function isWide(src: string): boolean {
   const s = shown(src);

@@ -117,7 +117,7 @@ export function BuildDetail({ build, prev, next }: { build: Build; prev?: Neighb
               const { block, key } = seg.items[0];
               return (
                 <div key={key} className={block.narrow ? 'mx-auto max-w-[560px]' : breakout}>
-                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} hero={key === 0} />
+                  <ProjectImage src={block.src} alt={block.alt} caption={block.caption} video={block.video} pins={block.pins} hero={key === 0} />
                 </div>
               );
             }
@@ -129,7 +129,7 @@ export function BuildDetail({ build, prev, next }: { build: Build; prev?: Neighb
                     <ImageGallery items={seg.items.map(({ block }) => block)} />
                   ) : (
                     seg.items.map(({ block, key }) => (
-                      <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                      <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} pins={block.pins} />
                     ))
                   )}
                 </div>
@@ -140,7 +140,7 @@ export function BuildDetail({ build, prev, next }: { build: Build; prev?: Neighb
             return (
               <div key={seg.items[0].key} className={`grid gap-3 ${cols} ${breakout}`}>
                 {seg.items.map(({ block, key }) => (
-                  <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} />
+                  <ProjectImage key={key} src={block.src} alt={block.alt} caption={block.caption} video={block.video} pins={block.pins} />
                 ))}
               </div>
             );

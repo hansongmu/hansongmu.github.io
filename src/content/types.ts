@@ -4,7 +4,17 @@ export type BuildBlock =
   | { type: 'paragraph'; text: string }
   /** narrow: 창 하나만 담은 캡처. 본문 폭으로 늘리면 화면이 확대돼 보여 좁게 둔다. */
   /** video: 있으면 이 영상을 소리 없이 반복 재생하고 src 는 포스터로 쓴다(GIF 대신, 프레임이 부드럽고 파일이 작다). */
-  | { type: 'image'; src: string; alt: string; caption?: string; narrow?: boolean; video?: string };
+  /** pins: 캡처에서 짚어 줄 기능. 대표 화면은 아래가 바탕 끝에 붙어 있어 위쪽 이름표만 쓴다. */
+  | { type: 'image'; src: string; alt: string; caption?: string; narrow?: boolean; video?: string; pins?: Pin[] };
+
+/** x, y 는 원본 캡처의 픽셀 자리, at 은 이름을 적을 쪽(기본 위). */
+export interface Pin {
+  x: number;
+  y: number;
+  label: string;
+  sub?: string;
+  at?: 'top' | 'bottom';
+}
 
 export interface Build {
   slug: string;
